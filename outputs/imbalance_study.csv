@@ -1,0 +1,4 @@
+setup,macro_f1,recall_Low,recall_Medium,recall_High
+Baseline,0.962,0.944,0.98,0.948
+class_weight=balanced,0.944,0.991,0.913,0.974
+SMOTE,0.953,0.982,0.932,0.975
