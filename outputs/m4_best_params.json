@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "cv": "StratifiedKFold(5, shuffle=True)",
+  "scoring": "f1_macro",
+  "n_train_rows": 5613,
+  "logreg": {
+    "best_params": {
+      "model__C": 10.0,
+      "model__l1_ratio": 1.0
+    },
+    "cv_macro_f1": 0.964752608011213
+  },
+  "svm": {
+    "best_params": {
+      "model__C": 100.0,
+      "model__kernel": "linear"
+    },
+    "cv_macro_f1": 0.9682512490765058
+  }
+}
