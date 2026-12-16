@@ -1,0 +1,15 @@
+
+Method,Configuration,Selected_Features,Macro_F1,Std
+Baseline,All Features,23,0.962,0.003
+Correlation Filter,Threshold 0.90,23,0.962,0.003
+Mutual Information,Top 5,5,0.799,0.018
+Mutual Information,Top 10,10,0.849,0.015
+Mutual Information,Top 15,15,0.912,0.034
+Mutual Information,Top 20,20,0.954,0.011
+Mutual Information,Top 23,23,0.962,0.003
+RFE,Top 5,5,0.784,0.011
+RFE,Top 10,10,0.865,0.015
+RFE,Top 15,15,0.947,0.007
+RFE,Top 20,20,0.963,0.003
+RFE,Top 23,23,0.962,0.003
+L1 Regularization,C=0.1,8,0.848,0.018
