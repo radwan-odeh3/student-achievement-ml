@@ -354,7 +354,7 @@ def run_l1_selection():
             estimator=LogisticRegression(
                 l1_ratio=1.0,
                 solver="saga",
-                alpha=1.0 / c_value,
+                C=c_value,
                 max_iter=10000,
                 random_state=C.RANDOM_STATE
             ),
@@ -396,7 +396,7 @@ def run_l1_selection():
         estimator=LogisticRegression(
             l1_ratio=1.0,
             solver="saga",
-            alpha=1.0 / best_c,
+            C=best_c,
             max_iter=10000,
             random_state=C.RANDOM_STATE
         ),
@@ -489,7 +489,7 @@ def run_selection_stability():
             estimator=LogisticRegression(
                 l1_ratio=1.0,
                 solver="saga",
-                alpha=10.0,
+                C=0.1,
                 max_iter=10000,
                 random_state=C.RANDOM_STATE
             ),

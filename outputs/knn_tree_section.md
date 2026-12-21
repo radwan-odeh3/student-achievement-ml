@@ -28,7 +28,7 @@ KNN stores the training rows and classifies a new student by a majority vote amo
 
 ## 2. Decision Tree
 
-A decision tree splits the data with yes/no questions on one feature at a time. At each node it chooses the feature and threshold that reduce Gini impurity, 1 − Σ pᵢ², the most. The root split is *Attendance ≤ 82.5*, which lowers the weighted Gini from 0.606 to 0.537 and sends 1,160 of the 1,234 Low students to one side and 1,150 of the 1,380 High students to the other. Trees compare each feature with a threshold, so scaling has no effect (0.7208 unscaled vs 0.7212 scaled at depth 8) and the tree runs without it.
+A decision tree splits the data with yes/no questions on one feature at a time. At each node it chooses the feature and threshold that reduce Gini impurity, 1 − Σ pᵢ², the most. The root split is *Attendance ≤ 82.5*, which lowers the weighted Gini from 0.606 to 0.537 and sends 1,160 of the 1,234 Low students to one side and 1,150 of the 1,380 High students to the other. Trees compare each feature with a threshold, so scaling has no effect (0.7203 unscaled vs 0.7209 scaled at depth 8) and the tree runs without it.
 
 **Hyperparameters.** We searched `max_depth` ∈ {1, …, 20, None} and `min_samples_leaf` ∈ {1, 2, 5, 10, 20, 30, 50, 75, 100} (189 combinations).
 
