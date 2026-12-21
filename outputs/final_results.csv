@@ -1,0 +1,6 @@
+model,accuracy,precision_macro,recall_macro,f1_macro
+Logistic Regression,0.971,0.973,0.965,0.969
+SVM,0.969,0.968,0.966,0.967
+Random Forest,0.837,0.882,0.783,0.818
+Decision Tree,0.762,0.752,0.756,0.754
+KNN,0.78,0.827,0.717,0.753

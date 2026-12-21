@@ -1,0 +1,356 @@
+{
+  "run": "DRY RUN (holdout cut from the training file)",
+  "seed": 42,
+  "split_sizes": {
+    "train_rows": 4490,
+    "evaluation_rows": 1123,
+    "evaluation_set": "20% stratified holdout of the training file",
+    "cv_folds": 5,
+    "cv_scoring": "f1_macro"
+  },
+  "classes": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "environment": {
+    "python": "3.15.2",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "models": {
+    "Logistic Regression": {
+      "hyperparameters": {
+        "C": 10.0,
+        "alpha": 1.0,
+        "class_weight": null,
+        "dual": "deprecated",
+        "fit_intercept": true,
+        "intercept_scaling": "deprecated",
+        "l1_ratio": 1.0,
+        "max_iter": 5000,
+        "random_state": 42,
+        "solver": "saga",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "cv_macro_f1_on_train": {
+        "mean": 0.961636138597665,
+        "std": 0.007839686696703128
+      },
+      "evaluation": {
+        "accuracy": 0.969,
+        "precision_macro": 0.971,
+        "recall_macro": 0.963,
+        "f1_macro": 0.967,
+        "f1_weighted": 0.9687857850649894,
+        "per_class": {
+          "Low": {
+            "precision": 0.9832635983263598,
+            "recall": 0.951417004048583,
+            "f1": 0.9670781893004116,
+            "support": 247
+          },
+          "Medium": {
+            "precision": 0.9640522875816994,
+            "recall": 0.9833333333333333,
+            "f1": 0.9735973597359736,
+            "support": 600
+          },
+          "High": {
+            "precision": 0.9669117647058824,
+            "recall": 0.9528985507246377,
+            "f1": 0.9598540145985401,
+            "support": 276
+          }
+        },
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            235,
+            12,
+            0
+          ],
+          [
+            1,
+            590,
+            9
+          ],
+          [
+            3,
+            10,
+            263
+          ]
+        ]
+      }
+    },
+    "SVM": {
+      "hyperparameters": {
+        "C": 100.0,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": null,
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "linear",
+        "max_iter": -1,
+        "probability": "deprecated",
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      },
+      "cv_macro_f1_on_train": {
+        "mean": 0.9645393593480994,
+        "std": 0.007486288449740879
+      },
+      "evaluation": {
+        "accuracy": 0.97,
+        "precision_macro": 0.97,
+        "recall_macro": 0.965,
+        "f1_macro": 0.968,
+        "f1_weighted": 0.9696942267080524,
+        "per_class": {
+          "Low": {
+            "precision": 0.9752066115702479,
+            "recall": 0.9554655870445344,
+            "f1": 0.9652351738241309,
+            "support": 247
+          },
+          "Medium": {
+            "precision": 0.9686985172981878,
+            "recall": 0.98,
+            "f1": 0.9743164871582436,
+            "support": 600
+          },
+          "High": {
+            "precision": 0.9671532846715328,
+            "recall": 0.9601449275362319,
+            "f1": 0.9636363636363636,
+            "support": 276
+          }
+        },
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            236,
+            11,
+            0
+          ],
+          [
+            3,
+            588,
+            9
+          ],
+          [
+            3,
+            8,
+            265
+          ]
+        ]
+      }
+    },
+    "KNN": {
+      "hyperparameters": {
+        "algorithm": "auto",
+        "leaf_size": 30,
+        "metric": "minkowski",
+        "metric_params": null,
+        "n_jobs": null,
+        "n_neighbors": 14,
+        "p": 2,
+        "weights": "uniform"
+      },
+      "cv_macro_f1_on_train": {
+        "mean": 0.7665646216611949,
+        "std": 0.010423859031640465
+      },
+      "evaluation": {
+        "accuracy": 0.802,
+        "precision_macro": 0.842,
+        "recall_macro": 0.747,
+        "f1_macro": 0.779,
+        "f1_weighted": 0.7970457627721538,
+        "per_class": {
+          "Low": {
+            "precision": 0.8869047619047619,
+            "recall": 0.6032388663967612,
+            "f1": 0.7180722891566265,
+            "support": 247
+          },
+          "Medium": {
+            "precision": 0.7595628415300546,
+            "recall": 0.9266666666666666,
+            "f1": 0.8348348348348348,
+            "support": 600
+          },
+          "High": {
+            "precision": 0.8789237668161435,
+            "recall": 0.7101449275362319,
+            "f1": 0.7855711422845691,
+            "support": 276
+          }
+        },
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            149,
+            98,
+            0
+          ],
+          [
+            17,
+            556,
+            27
+          ],
+          [
+            2,
+            78,
+            196
+          ]
+        ]
+      }
+    },
+    "Decision Tree": {
+      "hyperparameters": {
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 12,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 10,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "cv_macro_f1_on_train": {
+        "mean": 0.7282250847427342,
+        "std": 0.013145645561771996
+      },
+      "evaluation": {
+        "accuracy": 0.722,
+        "precision_macro": 0.709,
+        "recall_macro": 0.733,
+        "f1_macro": 0.719,
+        "f1_weighted": 0.7225707592738175,
+        "per_class": {
+          "Low": {
+            "precision": 0.6631944444444444,
+            "recall": 0.7732793522267206,
+            "f1": 0.7140186915887851,
+            "support": 247
+          },
+          "Medium": {
+            "precision": 0.7659963436928702,
+            "recall": 0.6983333333333334,
+            "f1": 0.7306015693112468,
+            "support": 600
+          },
+          "High": {
+            "precision": 0.6979166666666666,
+            "recall": 0.7282608695652174,
+            "f1": 0.7127659574468085,
+            "support": 276
+          }
+        },
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            191,
+            56,
+            0
+          ],
+          [
+            94,
+            419,
+            87
+          ],
+          [
+            3,
+            72,
+            201
+          ]
+        ]
+      }
+    },
+    "Random Forest": {
+      "hyperparameters": {
+        "bootstrap": true,
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": null,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "cv_macro_f1_on_train": {
+        "mean": 0.8053112142969623,
+        "std": 0.012939130049680043
+      },
+      "evaluation": {
+        "accuracy": 0.834,
+        "precision_macro": 0.875,
+        "recall_macro": 0.785,
+        "f1_macro": 0.818,
+        "f1_weighted": 0.8308454635428956,
+        "per_class": {
+          "Low": {
+            "precision": 0.9289617486338798,
+            "recall": 0.6882591093117408,
+            "f1": 0.7906976744186046,
+            "support": 247
+          },
+          "Medium": {
+            "precision": 0.7880886426592798,
+            "recall": 0.9483333333333334,
+            "f1": 0.8608169440242057,
+            "support": 600
+          },
+          "High": {
+            "precision": 0.908256880733945,
+            "recall": 0.717391304347826,
+            "f1": 0.8016194331983806,
+            "support": 276
+          }
+        },
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            170,
+            77,
+            0
+          ],
+          [
+            11,
+            569,
+            20
+          ],
+          [
+            2,
+            76,
+            198
+          ]
+        ]
+      }
+    }
+  }
+}
